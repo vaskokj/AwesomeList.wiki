@@ -52,23 +52,19 @@ This section will describe the parts you need to modify on your Dell EMC Unity. 
 # Go back into the NAS Server configuration and select "Naming services" --> LDAP/NIS
 ## THIS IS KEY TO THIS ENTIRE PROCESS. If you have not changed your Schema click "Retrieve Current Schema" and save and edit it.
 ##: It will look like
-
-<syntaxhighlight>
+##:<syntaxhighlight>
 nss_base_passwd ou=people,dc=example,dc=com 
 nss_base_group ou=group,dc=example,dc=com 
 nss_base_hosts ou=hosts,dc=example,dc=com 
 nss_base_netgroup ou=netgroup,dc=example,dc=com
 </syntaxhighlight>
-
-Change to:
-
-<syntaxhighlight>
+##:Change to:
+##:<syntaxhighlight>
 nss_base_passwd cn=users,cn=accounts,dc=example,dc=com 
 nss_base_group cn=groups,cn=accounts,dc=example,dc=com 
 nss_base_hosts cn=computers,cn=accounts,dc=example,dc=com 
 nss_base_netgroup cn=ng,cn=alt,dc=example,dc=com
 </syntaxhighlight>
-
 # Select File Systems from Storage --> File --> File Systems
 # Add new Protocol Linux/Unix Share (NFS)
 # Provide Name, FLR, Storage Tier etc.
@@ -88,12 +84,15 @@ nss_base_netgroup cn=ng,cn=alt,dc=example,dc=com
 This section describes what you need to do on your client side to access the NFS share.
 
 ===== Ubuntu =====
-Run and install 
-sudo apt-get install -y freeipa-client sssd-tools autofs nfs-common nfs-kernel-server </code>
 
+#Run and install 
+#:<code> sudo apt-get install -y nfs-common nfs-kernel-server </code>
+# Mount the NFS file share
+#: <code> mount -o sec=krb5 emc-nas-server.example.com:/datastore /mnt </code>
 
+===== CentOS  =====
 
-
-
-
-
+#Run and install 
+#:<code> sudo apt-get install -y nfs-utils </code>
+# Mount the NFS file share
+#: <code> mount -o sec=krb5 emc-nas-server.example.com:/datastore /mnt </code>
