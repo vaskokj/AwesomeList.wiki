@@ -1,0 +1,12 @@
+== HowTo Integrate FreeIPA with NFS share hosted on Dell EMC Unity ==
+This guide provides the steps that were taken to integrate our FreeIPA instance with our Dell EMC Unity storage appliance. After following this guide your FreeIPA clients will be able to authenticate with Kerberos and seamlessly connect to a NFS share provided by the Dell EMC Unity system.
+
+=== Assumption ===
+FreeIPA installation already configured (4.x)
+CentOS/Fedora/Ubuntu FreeIPA client already configured
+
+==== FreeIPA Configuration ===
+# Add Dell EMC Unity host 
+
+
+
