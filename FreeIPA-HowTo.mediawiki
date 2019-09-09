@@ -7,6 +7,13 @@ CentOS/Fedora/Ubuntu FreeIPA client already configured
 
 ==== FreeIPA Configuration ====
 # Add Dell EMC Unity host 
+<code>ipa host-add emc-nas-server.example.com --ip-address 10.75.37.2 </code>
+# Add Dell EMC Unit host as a service principal
+<code>ipa service-add NFS/emc-nas-server.example.com@EXAMPLE.COM</code>
+# Create a keytab from your IPA server for your newly created service
+<code>ipa-getkeytab -s ipaserver.example.com -p NFS/emc-nas-server.example.com -k /tmp/emc-nas-server.keytab</code>
+
+
 
 
 
