@@ -3,6 +3,7 @@ This guide provides the steps that were taken to integrate our FreeIPA instance 
 
 === Assumption ===
 FreeIPA installation already configured (4.x)
+
 CentOS/Fedora/Ubuntu FreeIPA client already configured
 
 ==== FreeIPA Configuration ====
